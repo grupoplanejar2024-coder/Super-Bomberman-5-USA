@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Super Bomberman 5 - Kubo Touch</title>
+  <title>Super Bomberman 5 (Beta) - Kubo Touch</title>
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -176,11 +176,12 @@
       if (emulatorStarted) return;
       emulatorStarted = true;
 
-      const romFile = encodeURIComponent("Super Bomberman 5 Gold Cartridge (J) [!].smc");
+      // Substitua pelo nome exato do arquivo .smc já patcheado com o sbomb5-beta.ips
+      const romFile = encodeURIComponent("Super Bomberman 5 (Beta).smc");
 
       window.EJS_player = "#game";
       window.EJS_core = "snes9x";
-      window.EJS_gameName = "Super Bomberman 5";
+      window.EJS_gameName = "Super Bomberman 5 (Beta)";
       window.EJS_color = "#fb8500";
       window.EJS_startOnLoaded = true;
       window.EJS_pathtodata = "https://cdn.emulatorjs.org/stable/data/";
