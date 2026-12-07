@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Super Bomberman 5 - Kubo Touch</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #0d0f14;
+      color: #f4f6fb;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: #161a24;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      text-align: center;
+    }
+
+    .cover-box {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background-color: #090b10;
+      background-image: url("super-bomberman-5.png");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .content {
+      padding: 22px 20px 24px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #ff9f1c;
+      background: rgba(255, 159, 28, 0.14);
+      padding: 5px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: #a6b0c3;
+      margin-bottom: 20px;
+    }
+
+    .btn-play {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 15px 20px;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #0d0f14;
+      background: linear-gradient(135deg, #ffb703, #fb8500);
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn-play:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .btn-play:active {
+      transform: translateY(0);
+    }
+
+    #emulator-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #000000;
+      z-index: 9999;
+      flex-direction: column;
+    }
+
+    #emulator-overlay.active {
+      display: flex;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: #12151e;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .topbar-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .btn-close {
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: #1e2433;
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    #game-container {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="cover-box" aria-label="Capa do Super Bomberman 5"></div>
+    <div class="content">
+      <span class="badge">Super Nintendo • SNES</span>
+      <h1>Super Bomberman 5</h1>
+      <p class="subtitle">Toque para iniciar diretamente no navegador</p>
+      <button id="btn-jogar" class="btn-play" type="button">JOGAR AGORA</button>
+    </div>
+  </main>
+
+  <div id="emulator-overlay" role="dialog" aria-modal="true" aria-label="Emulador Super Bomberman 5">
+    <div class="topbar">
+      <span class="topbar-title">Super Bomberman 5</span>
+      <button id="btn-fechar" class="btn-close" type="button">Sair</button>
+    </div>
+    <div id="game-container">
+      <div id="game"></div>
+    </div>
+  </div>
+
+  <script>
+    const btnJogar = document.getElementById("btn-jogar");
+    const btnFechar = document.getElementById("btn-fechar");
+    const overlay = document.getElementById("emulator-overlay");
+    let emulatorStarted = false;
+
+    function startEmulator() {
+      overlay.classList.add("active");
+
+      if (emulatorStarted) return;
+      emulatorStarted = true;
+
+      window.EJS_player = "#game";
+      window.EJS_core = "snes9x";
+      window.EJS_gameName = "Super Bomberman 5";
+      window.EJS_color = "#fb8500";
+      window.EJS_startOnLoaded = true;
+      window.EJS_pathtodata = "https://cdn.emulatorjs.org/stable/data/";
+      window.EJS_gameUrl = "./Super_Bomberman_5.smc";
+
+      const loaderScript = document.createElement("script");
+      loaderScript.src = "https://cdn.emulatorjs.org/stable/data/loader.js";
+      document.body.appendChild(loaderScript);
+    }
+
+    function closeEmulator() {
+      overlay.classList.remove("active");
+    }
+
+    btnJogar.addEventListener("click", startEmulator);
+    btnFechar.addEventListener("click", closeEmulator);
+  </script>
+</body>
+</html>
