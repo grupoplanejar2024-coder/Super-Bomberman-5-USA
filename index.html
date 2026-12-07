@@ -37,7 +37,7 @@
       width: 100%;
       aspect-ratio: 4 / 3;
       background-color: #090b10;
-      background-image: url("super-bomberman-5.png");
+      background-image: url("./Bomberman5.jpg");
       background-repeat: no-repeat;
       background-position: center;
       background-size: contain;
@@ -176,13 +176,15 @@
       if (emulatorStarted) return;
       emulatorStarted = true;
 
+      const romFile = encodeURIComponent("Super Bomberman 5 Gold Cartridge (J) [!].smc");
+
       window.EJS_player = "#game";
       window.EJS_core = "snes9x";
       window.EJS_gameName = "Super Bomberman 5";
       window.EJS_color = "#fb8500";
       window.EJS_startOnLoaded = true;
       window.EJS_pathtodata = "https://cdn.emulatorjs.org/stable/data/";
-      window.EJS_gameUrl = "./Super_Bomberman_5.smc";
+      window.EJS_gameUrl = "./" + romFile;
 
       const loaderScript = document.createElement("script");
       loaderScript.src = "https://cdn.emulatorjs.org/stable/data/loader.js";
